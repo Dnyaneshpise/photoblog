@@ -1,0 +1,112 @@
+/* PROPRIETARY core A1 © 2026 Dnyanesh Pise / Photoblog */
+@theme {
+  --color-paper: #f3f2ee;
+  --color-surface: #f9f8f5;
+  --color-ink: #0c0b0a;
+  --color-ink-secondary: #3a3732;
+  --color-ink-tertiary: #6e6a63;
+  --color-rule: #d0cac0;
+  --color-rule-strong: #a39e94;
+  --color-accent: #0c0b0a;
+  --color-focus: #0c0b0a;
+  --color-veil: rgba(12, 11, 10, 0.035);
+  --color-night: #0a0908;
+  --color-canvas: #f3f2ee;
+  --color-border: #d0cac0;
+  --color-ink-muted: #3a3732;
+  --color-ink-subtle: #6e6a63;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --ease-pl: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.015rem;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  color: var(--color-ink);
+}
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--color-focus); outline-offset: 3px; }
+::selection { background-color: var(--color-ink); color: var(--color-paper); }
+* { scrollbar-width: thin; scrollbar-color: var(--color-rule) transparent; }
+@keyframes pl-blade {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 1; }
+}
+@keyframes pl-curtain {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
+}
+@keyframes pl-cover-in {
+  from { transform: scale(1.05); opacity: 0.75; }
+  to { transform: scale(1.015); opacity: 1; }
+}
+@keyframes pl-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+@keyframes pl-return-spin { to { transform: rotate(360deg); } }
+@keyframes pl-pulse-line {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+.pl-aperture { width: 36px; height: 36px; position: relative; }
+.pl-aperture__blade {
+  position: absolute; left: 50%; top: 50%;
+  width: 1.5px; height: 11px;
+  margin-left: -0.75px; margin-top: -11px;
+  background: var(--color-ink);
+  transform-origin: bottom center;
+  animation: pl-blade 1.15s var(--ease-pl) infinite;
+}
+.pl-aperture__blade:nth-child(2) { transform: rotate(0deg); }
+.pl-aperture__blade:nth-child(3) { transform: rotate(45deg); animation-delay: 0.07s; }
+.pl-aperture__blade:nth-child(4) { transform: rotate(90deg); animation-delay: 0.14s; }
+.pl-aperture__blade:nth-child(5) { transform: rotate(135deg); animation-delay: 0.21s; }
+.pl-aperture__blade:nth-child(6) { transform: rotate(180deg); animation-delay: 0.28s; }
+.pl-aperture__blade:nth-child(7) { transform: rotate(225deg); animation-delay: 0.35s; }
+.pl-aperture__blade:nth-child(8) { transform: rotate(270deg); animation-delay: 0.42s; }
+.pl-aperture__blade:nth-child(9) { transform: rotate(315deg); animation-delay: 0.49s; }
+.pl-skeleton {
+  background: linear-gradient(90deg, var(--color-rule) 0%, var(--color-surface) 50%, var(--color-rule) 100%);
+  background-size: 200% 100%;
+  animation: pl-shimmer 1.4s ease-in-out infinite;
+}
+.pl-btn {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.95rem 1.65rem;
+  font-size: 0.66rem; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  border: 1px solid var(--color-ink);
+  background: var(--color-ink); color: var(--color-paper);
+  transition: background 0.28s var(--ease-pl), color 0.28s var(--ease-pl), border-color 0.28s var(--ease-pl), box-shadow 0.28s var(--ease-pl);
+}
+.pl-btn:hover { background: transparent; color: var(--color-ink); }
+.pl-btn:disabled { opacity: 0.5; pointer-events: none; }
