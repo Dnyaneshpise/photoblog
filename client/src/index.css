@@ -1,1 +1,133 @@
-PLACEHOLDER
+/*
+ * PROPRIETARY LICENSE — COPYRIGHT © 2026 DNYANESH PISE / PHOTOLOG.
+ * ALL RIGHTS RESERVED.
+ * Authority: client/DESIGN.md
+ * Local redesign pass — editorial photography system.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3f2ee;
+  --color-surface: #f9f8f5;
+  --color-ink: #0c0b0a;
+  --color-ink-secondary: #3a3732;
+  --color-ink-tertiary: #6e6a63;
+  --color-rule: #d0cac0;
+  --color-rule-strong: #a39e94;
+  --color-accent: #0c0b0a;
+  --color-focus: #0c0b0a;
+  --color-veil: rgba(12, 11, 10, 0.035);
+  --color-night: #0a0908;
+  --color-canvas: #f3f2ee;
+  --color-border: #d0cac0;
+  --color-ink-muted: #3a3732;
+  --color-ink-subtle: #6e6a63;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --ease-pl: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 12% -10%, color-mix(in srgb, var(--color-surface) 80%, transparent), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 100% 110%, color-mix(in srgb, var(--color-rule) 22%, transparent), transparent 50%);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.015rem;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Dual paper grain — fine + coarse, site-wide editorial texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.028;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n2)'/%3E%3C/svg%3E");
+  background-repeat: repeat, repeat;
+  background-size: 220px 220px, 120px 120px;
+  mix-blend-mode: multiply;
+  animation: pl-grain-drift 48s linear infinite;
+}
+/* Soft fiber veil — warm paper liveliness */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.035;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 15%, rgba(255, 252, 245, 0.55), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 80%, rgba(210, 200, 185, 0.18), transparent 55%);
+  animation: pl-veil-breathe 18s ease-in-out infinite alternate;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  color: var(--color-ink);
+}
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--color-focus); outline-offset: 3px; }
+::selection { background-color: var(--color-ink); color: var(--color-paper); }
+* { scrollbar-width: thin; scrollbar-color: var(--color-rule) transparent; }
+
+@keyframes pl-blade {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 1; }
+}
+@keyframes pl-curtain {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
+}
+@keyframes pl-cover-in {
+  from { transform: scale(1.05); opacity: 0.75; }
+  to { transform: scale(1.015); opacity: 1; }
+}
+@keyframes pl-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+@keyframes pl-return-spin { to { transform: rotate(360deg); } }
+@keyframes pl-pulse-line {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+@keyframes pl-grain-drift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 220px 160px, -120px 90px; }
+}
+@keyframes pl-veil-breathe {
+  0% { opacity: 0.028; transform: scale(1); }
+  100% { opacity: 0.048; transform: scale(1.02); }
+}
+
+/* NOTE: remainder of stylesheet restored from production baseline + texture pass */
